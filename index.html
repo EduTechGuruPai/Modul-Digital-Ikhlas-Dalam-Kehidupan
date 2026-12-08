@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ms" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ڤلاجرن ١١: إخلاص دالم کهيدوڤن — مودول ديجيتل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="[suspicious link removed]" rel="stylesheet">
+
+  <!-- ===================================================== -->
+  <!-- BAHAGIAN 0: GAYA & REKA BENTUK (CSS)                  -->
+  <!-- ===================================================== -->
+  <style>
+    :root {
+      --bg: #f9f3eb;
+      --card: #ffffff;
+      --panel: #f3e9dc;
+      --ink: #261b15;
+      --muted: #57483f;
+      --primary: #b84a24;
+      --primary-soft: #f7ebe0;
+      --emerald: #1d6356;
+      --emerald-soft: #e1efe9;
+      --brass: #8f6524;
+      --border: #dfd0be;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans Arabic', 'Noto Naskh Arabic', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.85;
+      padding: 1.5rem 1rem 4rem;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    /* Header & Navigasi */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 18px rgb(38 27 21 / 0.05);
+    }
+
+    .kicker {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: clamp(1.9rem, 3vw, 2.7rem);
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-bar-wrap {
+      margin: 1rem 0 1.5rem;
+      background: var(--panel);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--emerald);
+      transition: width 0.4s ease;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .nav-card {
+      text-decoration: none;
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .nav-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .nav-card strong { display: block; font-size: 1.05rem; }
+    .nav-card span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Seksyen Modul */
+    .module-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--panel);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .badge-done {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald);
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .badge-done.show { display: inline-block; }
+
+    h2 { font-family: 'Noto Naskh Arabic', serif; font-size: 1.55rem; margin-top: 0.25rem; }
+    h3 { font-family: 'Noto Naskh Arabic', serif; font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--primary); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0; }
+
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+    }
+
+    .dalil-box {
+      background: #fffaf3;
+      border-right: 4px solid var(--primary);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .arabic-text {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 1.45rem;
+      line-height: 2;
+      color: var(--ink);
+      margin: 0.5rem 0;
+    }
+
+    /* Butang & Interaktif */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+
+    button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      transition: 0.2s;
+    }
+
+    button:hover { border-color: var(--primary); background: var(--primary-soft); }
+    button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.btn-emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    .choice-btn {
+      display: block;
+      width: 100%;
+      text-align: right;
+      margin-bottom: 0.5rem;
+      padding: 0.75rem 1rem;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald); }
+    .feedback.err { background: #fbecec; color: #7c1919; border: 1px solid #e5b3b3; }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.5rem 0;
+      cursor: pointer;
+    }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ===================================================== -->
+    <!-- BAHAGIAN 1: KEPALA & NAVIGASI MODUL                   -->
+    <!-- ===================================================== -->
+    <header class="hero">
+      <span class="kicker">ڤنديديقن إسلام تيڠکتن ١ · ڤلاجرن ١١</span>
+      <h1>إخلاص دالم کهيدوڤن</h1>
+      <p>مودول ديجيتل اينتراکتيف اين ممبيمبيڠ موريد ممهمي مقصود إخلاص، دليل نقلي، ڤڽست نية، چيري دان کڤنتيڠن إخلاص، سرتا محاسبة ديري دالم توليسن جاوي.</p>
+
+      <div style="margin-top: 1rem;">
+        <strong>ڤنچاڤاين مودول: <span id="progress-text">٠ / ٥</span></strong>
+        <div class="progress-bar-wrap">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <nav class="nav-grid">
+        <a href="#set-induksi" class="nav-card"><strong>١. سيت ايندوکسي</strong><span id="st-induksi">بلوم سلساي</span></a>
+        <a href="#langkah-1" class="nav-card"><strong>٢. لڠكه ١</strong><span id="st-langkah1">بلوم سلساي</span></a>
+        <a href="#langkah-2" class="nav-card"><strong>٣. لڠكه ٢</strong><span id="st-langkah2">بلوم سلساي</span></a>
+        <a href="#langkah-3" class="nav-card"><strong>٤. لڠكه ٣</strong><span id="st-langkah3">بلوم سلساي</span></a>
+        <a href="#refleksi" class="nav-card"><strong>٥. ريفليکسي</strong><span id="st-refleksi">بلوم سلساي</span></a>
+      </nav>
+    </header>
+
+    <!-- ===================================================== -->
+    <!-- BAHAGIAN 2: SET INDUKSI                               -->
+    <!-- ===================================================== -->
+    <section id="set-induksi" class="module-section">
+      <div class="section-head">
+        <div>
+          <span class="badge">سيت ايندوکسي</span>
+          <h2>دوا عملن يڠ سام، مڠاڤ نيلايڽ بربيذا؟</h2>
+        </div>
+        <span class="badge-done" id="done-induksi">سلساي</span>
+      </div>
+
+      <p>تليتي دوا سيتواسي دباوه يڠ ممبنديڠکن ڤربواتن ظاهير يڠ سام تتاڤي نية يڠ بربيذا:</p>
+      <div class="btn-row">
+        <button class="active" id="btn-case-1" onclick="showCase(1)">چرمين ١: قيصه مهاجر أم قيس</button>
+        <button id="btn-case-2" onclick="showCase(2)">چرمين ٢: ديالوݢ انس دان شاکير</button>
+      </div>
+
+      <div class="grid-2" id="case-display"></div>
+
+      <div class="box" style="margin-top: 1rem;">
+        <h3>اوجي ميندا اول</h3>
+        <p>برداسرکن سيتواسي دأتس، اڤاکه فکتور اوتام يڠ مننتوکن سسواتو عملن ايت دتريما سباݢاي عبادة دسيسي الله؟</p>
+        <button class="choice-btn" onclick="checkInduksi(false)">أ. کلتيهن فيزيکل دان باڽقڽ تناݢ يڠ دکوربنکن</button>
+        <button class="choice-btn" onclick="checkInduksi(true)">ب. نية دالم هاتي يڠ مڠهارڤکن کريضاءن الله سبحانه وتعالى</button>
+        <button class="choice-btn" onclick="checkInduksi(false)">ت. ڤوجين ماءنسي يڠ مليهت عملن ترسبوت</button>
+        <div class="feedback" id="fb-induksi"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- BAHAGIAN 3: LANGKAH 1                                 -->
+    <!-- ===================================================== -->
+    <section id="langkah-1" class="module-section">
+      <div class="section-head">
+        <div>
+          <span class="badge">لڠكه ١</span>
+          <h2>حقية مقصود إخلاص دان دليل نقلي</h2>
+        </div>
+        <span class="badge-done" id="done-langkah1">سلساي</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h3>دري سݢي بهاس</h3>
+          <p><strong>برسيه دان سوچي</strong> درڤد کوتورن يڠ منچمرکن (براصل درڤد ڤرکاتاءن عرب: <strong>أَخْلَصَ</strong>).</p>
+        </div>
+        <div class="box">
+          <h3>دري سݢي إستيله</h3>
+          <p>سموا عملن ظاهير دان باطين يڠ دلاکوقن <strong>سمات-مات مڠهارڤکن کريضاءن الله</strong> سبحانه وتعالى تنڤا مموتوسکنڽ دڠن يڠ لاءين.</p>
+        </div>
+      </div>
+
+      <div class="dalil-box">
+        <strong>دليل القرءان (سورة البينة، اية ٥):</strong>
+        <p class="arabic-text">وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ حُنَفَاءَ وَيُقِيمُوا الصَّلَاةَ وَيُؤْتُوا الزَّكَاةَ ۚ وَذَٰلِكَ دِينُ الْقَيِّمَةِ</p>
+        <p><strong>مقصودڽ:</strong> «ڤدحال مريک تيدق دڤرينتهکن ملاءينکن سوڤايا مڽمبه الله دڠن مڠيخلاصکن کطاعتن کڤداڽ دالم منجالنکن اݢام يڠ لوروس...»</p>
+      </div>
+
+      <div class="dalil-box">
+        <strong>دليل حديث (رواية عمر بن الخطاب رضي الله عنه):</strong>
+        <p class="arabic-text">«إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى...»</p>
+        <p><strong>مقصودڽ:</strong> «سسوڠݢوهڽ ستياڤ عملن ايت برݢنتوڠ کڤد نية، دان سسوڠݢوهڽ باݢي ستياڤ سأورڠ ايت اڤ يڠ دنيتکنڽ...»</p>
+      </div>
+
+      <div class="box">
+        <h3>سيمق کفهمن لڠكه ١</h3>
+        <button class="choice-btn" onclick="checkLangkah1(true)">صح: اومة إسلام واجب مماسڠ نية کران الله دالم ستياڤ عملن دان منجاءوهي رياء.</button>
+        <button class="choice-btn" onclick="checkLangkah1(false)">ساله: للکي يڠ برهجرة کران أم قيس تتڤ منداڤت ڤهالا هجرة کران الله.</button>
+        <div class="feedback" id="fb-langkah1"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- BAHAGIAN 4: LANGKAH 2                                 -->
+    <!-- ===================================================== -->
+    <section id="langkah-2" class="module-section">
+      <div class="section-head">
+        <div>
+          <span class="badge">لڠكه ٢</span>
+          <h2>ڤڽست نية (ڤڽاكيت هاتي) دان قياسن کإخلاصن</h2>
+        </div>
+        <span class="badge-done" id="done-langkah2">سلساي</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="box">
+          <h3>١. رياء</h3>
+          <p>ملاکوکن عملن اونتوق دليهت دان دڤوجي اوليه اورڠ لاءين.</p>
+        </div>
+        <div class="box">
+          <h3>٢. سمعة</h3>
+          <p>ممبريتاهو اتاو مڠهيباهکن عملن کڤد ماءنسي سوڤايا ددڠر دان دڤوجي.</p>
+        </div>
+        <div class="box">
+          <h3>٣. عجب</h3>
+          <p>بڠݢ دڠن عملن دان کليبهن ديري سنديري.</p>
+        </div>
+      </div>
+
+      <div class="dalil-box">
+        <strong>قياسن کإخلاصن:</strong> کإخلاصن دݢمبرکن ساڠت هالوس إبارت <em>«سإيکور سموت هيتم دأتس باتو يڠ هيتم ڤد وقتو مالم يڠ ݢلڤ»</em>.
+        <br><strong>کات حکمة فضيل بن عياض:</strong> «برعمل کران ماءنسي اداله شيريك، منيڠݢلکن عملن کران ماءنسي اداله رياء، منکالا إخلاص اياله اڤابيلا الله مڽلامتکن کامو درڤد کدوا-دواڽ.»
+      </div>
+
+      <div class="box">
+        <h3>اکتيۏيتي لڠكه ٢: کسن ڤڽست نية</h3>
+        <p><strong>سيتواسي:</strong> علي منچريتاکن کڤد راکن-راکن بهاوا دي تله برصدقة سباڽق RM50 سمالم اݢر راکنڽ مموجي کمورهن هاتيڽ. اڤاکه صيفت اين؟</p>
+        <div class="btn-row">
+          <button onclick="checkLangkah2('riyak')">رياء</button>
+          <button onclick="checkLangkah2('sumah')">سمعة</button>
+          <button onclick="checkLangkah2('ujub')">عجب</button>
+        </div>
+        <div class="feedback" id="fb-langkah2"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- BAHAGIAN 5: LANGKAH 3                                 -->
+    <!-- ===================================================== -->
+    <section id="langkah-3" class="module-section">
+      <div class="section-head">
+        <div>
+          <span class="badge">لڠكه ٣</span>
+          <h2>چيري اورڠ إخلاص، کڤنتيڠن دان تطبيق هارين</h2>
+        </div>
+        <span class="badge-done" id="done-langkah3">سلساي</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h3>٧ چيري اورڠ يڠ إخلاص</h3>
+          <ul>
+            <li>إستقامة ملاکوکن کباءيقن.</li>
+            <li>تيدق مڠهارڤکن ڤوجين ماءنسي.</li>
+            <li>سنتياس مڠهارڤکن کريضاءن الله.</li>
+            <li>تيدق مڠهيراوکن کجين ماءنسي.</li>
+            <li>سنتياس برصبر دالم کسوسهن.</li>
+            <li>مڠارهکن ݢنجرن ڤهالا دأخيرة.</li>
+            <li>تيدق مڠوڠکيت کباءيقن يڠ دلاکوقن.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>٦ کڤنتيڠن إخلاص</h3>
+          <ul>
+            <li>منداڤت ڤرليندوڠن دان کريضاءن الله.</li>
+            <li>کهيدوڤن منجادي تنڠ دان تنترم.</li>
+            <li>ترهيندر درڤد هاسوتن شيطان.</li>
+            <li>دعاء دمعبولکن اوليه الله.</li>
+            <li>دأڠکت درجة دسيسي الله.</li>
+            <li>عمل عبادة دتريما سباݢاي عمل صالح.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>اوجين ڤڠوکوهن لڠكه ٣</h3>
+        <p>ماناکه بوکن چيري اورڠ يڠ إخلاص دالم برعمل؟</p>
+        <button class="choice-btn" onclick="checkLangkah3(false)">أ. سنتياس برصبر اڤابيلا دأوجي</button>
+        <button class="choice-btn" onclick="checkLangkah3(true)">ب. سوک مڠوڠکيت بنتوان يڠ دبريکن کڤد اورڠ لاءين</button>
+        <button class="choice-btn" onclick="checkLangkah3(false)">ت. تيدق مڠهارڤکن ڤوجين ماءنسي</button>
+        <div class="feedback" id="fb-langkah3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- BAHAGIAN 6: REFLEKSI                                  -->
+    <!-- ===================================================== -->
+    <section id="refleksi" class="module-section">
+      <div class="section-head">
+        <div>
+          <span class="badge">ريفليکسي</span>
+          <h2>محاسبة ديري دان کوميتمن عملن هارين</h2>
+        </div>
+        <span class="badge-done" id="done-refleksi">سلساي</span>
+      </div>
+
+      <div class="box">
+        <h3>سناراي سيمق محاسبة ديري</h3>
+        <label class="check-item"><input type="checkbox" class="ref-check"> ساي ممباچ بسم الله دان ممبتولکن نية سبلوم بلاجر.</label>
+        <label class="check-item"><input type="checkbox" class="ref-check"> ساي منونايکن صلاة دڠن خشوع تنڤا منونجوق-نونجوق.</label>
+        <label class="check-item"><input type="checkbox" class="ref-check"> ساي ممبنتو ايبو باڤ دان ݢورو تنڤا مڠهارڤکن ڤوجين.</label>
+        <label class="check-item"><input type="checkbox" class="ref-check"> ساي منجاݢ ادب دميديا سوسيال سوڤايا تيدق ترجباک رياء اتاو سمعة.</label>
+
+        <div style="margin-top: 1rem;">
+          <label for="nota-refleksi"><strong>چاتتن عزم هاري اين:</strong></label>
+          <textarea id="nota-refleksi" placeholder="توليسکن ساتو عملن يڠ اندا برعزم لاکوکن دڠن إخلاص هاري اين..."></textarea>
+        </div>
+
+        <div class="btn-row" style="margin-top: 1rem;">
+          <button class="btn-emerald" onclick="simpanRefleksi()">سيمڤن ريفليکسي</button>
+        </div>
+        <div class="feedback" id="fb-refleksi"></div>
+      </div>
+    </section>
+
+    <footer>
+      سومبر: بوکو تيکس ڤنديديقن إسلام تيڠکتن ١ (ڤلاجرن ١١: إخلاص دالم کهيدوڤن)
+    </footer>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- BAHAGIAN 7: SKRIP INTERAKTIF (JAVASCRIPT)             -->
+  <!-- ===================================================== -->
+  <script>
+    const status = { induksi: false, langkah1: false, langkah2: false, langkah3: false, refleksi: false };
+
+    const cases = {
+      1: {
+        aTitle: 'اورڠ ڤرتام: هجرة کران الله',
+        aText: 'برهجرة دري مكة کمدينة سمات-مات مڠهارڤکن کريضاءن الله دان رسولڽ. حاصيل: دݢنجري ڤهالا بسر.',
+        bTitle: 'اورڠ کدوا: مهاجر أم قيس',
+        bText: 'برهجرة سمات-مات کران ايڠين مڠهويني وانيتا برنام أم قيس. حاصيل: هاڽ منداڤت توجوان کدنياأن سهاج.'
+      },
+      2: {
+        aTitle: 'ديالوݢ انس دان شاکير',
+        aText: 'انس ممبنتو ݢورو مڠڠکت بوکو دڠن ڤنوه ادب دان تنڤا مڠهارڤکن ڤوجين.',
+        bTitle: 'ڤڠاجرن سيتواسي سکوله',
+        bText: 'موريد يڠ إخلاص سنتياس چرݢس ممبنتو ݢورو والاوڤون تيدق دڤوجي اتاو دليهت اورڠ راماي.'
+      }
+    };
+
+    function showCase(num) {
+      document.getElementById('btn-case-1').classList.toggle('active', num === 1);
+      document.getElementById('btn-case-2').classList.toggle('active', num === 2);
+      const c = cases[num];
+      document.getElementById('case-display').innerHTML = `
+        <div class="box"><h3>${c.aTitle}</h3><p>${c.aText}</p></div>
+        <div class="box"><h3>${c.bTitle}</h3><p>${c.bText}</p></div>
+      `;
+    }
+
+    function updateProgress() {
+      const doneCount = Object.values(status).filter(Boolean).length;
+      const pct = (doneCount / 5) * 100;
+      document.getElementById('progress-fill').style.width = pct + '%';
+      const jawiNums = ['٠', '١', '٢', '٣', '٤', '٥'];
+      document.getElementById('progress-text').textContent = jawiNums[doneCount] + ' / ٥';
+    }
+
+    function markDone(key, fbId, isOk, msg) {
+      const fb = document.getElementById(fbId);
+      fb.className = 'feedback show ' + (isOk ? 'ok' : 'err');
+      fb.textContent = msg;
+      if (isOk) {
+        status[key] = true;
+        document.getElementById('done-' + key).classList.add('show');
+        document.getElementById('st-' + key).textContent = 'سلساي ✓';
+        updateProgress();
+      }
+    }
+
+    function checkInduksi(ok) {
+      markDone('induksi', 'fb-induksi', ok, ok
+        ? 'تڤت! نية دالم هاتي يڠ مننتوکن نيلاي عبادة دسيسي الله.'
+        : 'کورڠ تڤت. چوبا فيکيرکن سمولا فکتور دالم هاتي يڠ مڠيرا نية.');
+    }
+
+    function checkLangkah1(ok) {
+      markDone('langkah1', 'fb-langkah1', ok, ok
+        ? 'بنر! حديث نية دان سورة البينة منجلسکن کواجيڤن برعمل سمات-مات کران الله.'
+        : 'ساله! هجرة کران أم قيس تيدق دکيرا سباݢاي هجرة کران الله دان رسولڽ.');
+    }
+
+    function checkLangkah2(ans) {
+      const ok = ans === 'sumah';
+      markDone('langkah2', 'fb-langkah2', ok, ok
+        ? 'تڤت! سمعة اياله مڠهيباهکن اتاو منچريتاکن عملن کڤد اورڠ لاءين سوڤايا دڤوجي.'
+        : 'چوبا لاݢي! ڤرهاتيکن کات کونچي «منچريتاکن» سوڤايا ددڠر اورڠ لاءين.');
+    }
+
+    function checkLangkah3(ok) {
+      markDone('langkah3', 'fb-langkah3', ok, ok
+        ? 'تڤت! اورڠ يڠ إخلاص تيدق اکن مڠوڠکيت کباءيقن يڠ تله دلاکوقن.'
+        : 'کورڠ تڤت. چيري ترسبوت اداله صيفت اورڠ يڠ إخلاص.');
+    }
+
+    function simpanRefleksi() {
+      const checks = document.querySelectorAll('.ref-check:checked').length;
+      const note = document.getElementById('nota-refleksi').value.trim();
+      if (checks === 0 && note === '') {
+        markDone('refleksi', 'fb-refleksi', false, 'سيلا تنداءي سکورڠ-کورڠڽ ساتو سناراي سيمق اتاو توليس چاتتن ريفليکسي.');
+        return;
+      }
+      markDone('refleksi', 'fb-refleksi', true, 'الحمد لله! ريفليکسي محاسبة ديري اندا تله دسيمڤن.');
+    }
+
+    // Papar kes pertama semasa mula dibuka
+    showCase(1);
+  </script>
+</body>
+</html>
